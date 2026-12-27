@@ -1,4 +1,4 @@
-/* Titan Physio — interactions (no dependencies) */
+/* Titan Physio — interactions (no dependencies). Also used by impressum.html, so every block checks its elements exist. */
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -30,7 +30,7 @@
     header.classList.toggle('is-solid', sticky ? scrollY > end + 2 : scrollY > 40); // solid as soon as the hero starts scrolling away
     const foot = $('.site-footer');
     const overFooter = foot && foot.getBoundingClientRect().top < innerHeight - 40; // no counter on top of the footer
-    counter.classList.toggle('is-hidden', scrollY < end + innerHeight * .5 || overFooter);
+    if (counter) counter.classList.toggle('is-hidden', scrollY < end + innerHeight * .5 || overFooter);
   };
 
   /* Mobile menu */
@@ -149,7 +149,7 @@
     moveAtlas();
     driftFrames();
     const max = document.documentElement.scrollHeight - innerHeight;
-    counterBar.style.setProperty('--prog', max > 0 ? scrollY / max : 0);
+    if (counterBar) counterBar.style.setProperty('--prog', max > 0 ? scrollY / max : 0);
     if (reduce) return;
     parallax.forEach(el => {
       const r = el.parentElement.getBoundingClientRect();
@@ -224,7 +224,7 @@
 
   /* Contact form: submit via fetch (Formspree), stay on page */
   const form = $('.form'), status = $('.form__status');
-  form.addEventListener('submit', async ev => {
+  if (form) form.addEventListener('submit', async ev => {
     if (form.action.includes('YOUR_FORM_ID')) { ev.preventDefault(); status.textContent = 'Form not connected yet (draft).'; return; }
     ev.preventDefault();
     status.textContent = 'Sending…';
