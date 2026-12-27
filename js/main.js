@@ -28,7 +28,9 @@
     const end = stage ? stage.offsetTop + stage.offsetHeight - innerHeight : 0;
     const sticky = stage && stage.offsetHeight > innerHeight + 1; // compact (non-sticky) hero on phones
     header.classList.toggle('is-solid', sticky ? scrollY > end + 2 : scrollY > 40); // solid as soon as the hero starts scrolling away
-    counter.classList.toggle('is-hidden', scrollY < end + innerHeight * .5);
+    const foot = $('.site-footer');
+    const overFooter = foot && foot.getBoundingClientRect().top < innerHeight - 40; // no counter on top of the footer
+    counter.classList.toggle('is-hidden', scrollY < end + innerHeight * .5 || overFooter);
   };
 
   /* Mobile menu */
