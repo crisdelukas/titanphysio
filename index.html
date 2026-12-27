@@ -15,8 +15,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=36">
-  <link rel="stylesheet" href="css/hero.css?v=36">
+  <link rel="stylesheet" href="css/style.css?v=37">
+  <link rel="stylesheet" href="css/hero.css?v=37">
+  <link rel="stylesheet" href="css/brand.css?v=37">
   <link rel="preload" as="image" type="image/webp" imagesrcset="assets/img/hero-body-1280.webp 1280w, assets/img/hero-body.webp 3840w" imagesizes="(max-width:700px) 160vw, 100vw">
   <!-- Social sharing preview -->
   <meta property="og:type" content="website">
@@ -47,6 +48,7 @@
       { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "16:00" }
     ],
     "employee": { "@type": "Person", "name": "Aaron Deza Frasquet", "jobTitle": "Physiotherapist" },
+    "knowsLanguage": ["en", "de", "it", "es"],
     "medicalSpecialty": "PhysicalTherapy"
   }
   </script>
@@ -118,7 +120,6 @@
     <div class="hero__headline">
       <h1>Your wellbeing,<br>our purpose.</h1>
       <p>Personalised physiotherapy for movement,<br>recovery and long-term wellbeing.</p>
-      <!-- Appears below the paragraph while the headline rises (desktop/tablet) -->
       <!-- Appear one after the other below the paragraph, once the headline has stopped rising -->
       <div class="hero__aaron">
         <div class="hero__item" data-step="1">
@@ -242,7 +243,7 @@
       <p class="about__lead reveal">Specialised in sports physiotherapy and pelvic floor therapy, with expertise in dry needling, electro-needling and percutaneous neuromodulation.</p>
       <p class="about__txt reveal">He also offers guidance on nutrition and sports science, so treatment connects with how you train, eat and live.</p>
       <ul class="tags reveal">
-        <li>Sports physiotherapy</li><li>Pelvic floor</li><li>Dry needling</li><li>Neuromodulation</li><li class="todo">Languages: to confirm</li>
+        <li>Sports physiotherapy</li><li>Pelvic floor</li><li>Dry needling</li><li>Neuromodulation</li><li>English · Deutsch · Italiano · Español</li>
       </ul>
       <a class="btn btn--line reveal" href="#contact">Book a session <span class="arrow" aria-hidden="true">→</span></a>
     </div>
@@ -267,13 +268,12 @@
         <span class="mono card__k">B</span>
         <h3>Without a prescription</h3>
         <p>You can book directly as a self-paying patient. Some supplementary insurance policies reimburse part of the cost — check the conditions of your policy.</p>
-        <p class="small todo">Self-pay rates: to confirm</p>
+        <p class="small muted">Self-pay rates on request.</p>
       </article>
       <article class="card reveal">
         <span class="mono card__k">C</span>
         <h3>Accident cover</h3>
         <p>After an accident, physiotherapy is usually covered by your accident insurance (UVG/LAA via your employer, or your health insurer). Bring your claim number to the first session.</p>
-        <p class="small todo">Wording to confirm with Aaron</p>
       </article>
     </div>
     <p class="sources mono reveal">Sources: Art. 5 KLV/OPAS · physioswiss, “Häufige Fragen zur Verordnung von Physiotherapie” (2022) · CSS, Leistungscheck Physiotherapie</p>
@@ -289,11 +289,11 @@
     </div>
     <div class="faq__list">
       <details class="reveal"><summary>Do I need a doctor's prescription?</summary><p>Not to book. You need one if you want basic health insurance to cover the treatment; otherwise you can come as a self-paying patient.</p></details>
-      <details class="reveal"><summary>How long is a session?</summary><p class="todo">To confirm with Aaron.</p></details>
+      <details class="reveal"><summary>How long is a session?</summary><p>A session lasts 40 minutes.</p></details>
       <details class="reveal"><summary>What should I bring?</summary><p>Your prescription (if you have one), your insurance card, any relevant reports or scans, and comfortable clothes.</p></details>
       <details class="reveal"><summary>Is dry needling painful?</summary><p>You may feel a brief twitch or local ache in the muscle. Aaron will explain the technique beforehand and you can stop at any time.</p></details>
-      <details class="reveal"><summary>How do I cancel or reschedule?</summary><p class="todo">Cancellation policy to confirm.</p></details>
-      <details class="reveal"><summary>Which languages do you speak?</summary><p class="todo">To confirm.</p></details>
+      <details class="reveal"><summary>How do I cancel or reschedule?</summary><p>Please let us know at least 24 hours in advance by phone, WhatsApp or email. Appointments cancelled later may be charged.</p></details>
+      <details class="reveal"><summary>Which languages do you speak?</summary><p>English, German, Italian and Spanish.</p></details>
     </div>
   </div>
 </section>
@@ -348,8 +348,9 @@
       </div>
     </div>
 
-    <!-- Form: replace YOUR_FORM_ID with the Formspree form ID -->
+    <!-- Form: replace YOUR_FORM_ID with the Formspree form ID (form set to deliver to aaron.deza@hin.physio) -->
     <form class="form reveal" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <input type="hidden" name="_subject" value="New enquiry — titanphysio.ch">
       <label>Name<input name="name" autocomplete="name"></label>
       <label>Email *<input type="email" name="email" required autocomplete="email"></label>
       <label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
@@ -376,7 +377,6 @@
   <div class="footer__light" aria-hidden="true"></div><!-- the hero light, following the cursor (js/main.js) -->
   <div class="wrap footer__grid">
     <div class="footer__brand">
-      <span class="brand__titan"><svg aria-hidden="true" viewBox="540.96 625.1 1402.25 395.29" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><polygon points="1895.43 820.4 1895.43 625.1 1943.21 625.1 1943.21 1020.39 1895.43 969.04 1895.43 820.4"/><polygon points="1861.66 854.63 1861.66 932.75 1695.44 754.12 1695.44 1020.39 1647.66 1020.39 1647.66 625.1 1648.08 625.1 1861.66 854.63"/><polygon points="1066.14 706.76 1113.92 716 1113.92 1020.39 1066.14 1020.39 1066.14 706.76"/><rect x="948.62" y="625.1" width="282.82" height="47.78"/><rect x="862.31" y="625.1" width="47.78" height="395.29"/><polygon points="658.48 706.76 706.26 716 706.26 1020.39 658.48 1020.39 658.48 706.76"/><rect x="540.96" y="625.1" width="282.82" height="47.78"/><polygon points="1573.94 972.62 1558.78 940.37 1410.61 625.1 1262.04 940.37 1314.87 940.37 1410.56 737.31 1410.56 737.31 1505.99 940.37 1521.15 972.62 1464.42 972.62 1345.49 972.62 1299.67 972.62 1246.84 972.62 1224.33 1020.39 1596.39 1020.39 1573.94 972.62"/></svg></span><span class="brand__physio">PHYSIO</span>
       <p class="muted">Care in every movement.</p>
     </div>
     <div class="mono footer__links">
@@ -384,14 +384,23 @@
     </div>
     <div class="mono footer__links">
       <a href="#">Impressum</a><a href="#">Privacy policy</a>
-      <span class="muted">© 2026 Titan Physio</span>
+    </div>
+  </div>
+  <!-- Big wordmark (brand.css): the name carries the brand, the runner appears small as a signature -->
+  <div class="wrap footer__mark">
+    <div class="footer__lockup" aria-hidden="true">
+      <span class="brand__titan"><svg viewBox="540.96 625.1 1402.25 395.29" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><polygon points="1895.43 820.4 1895.43 625.1 1943.21 625.1 1943.21 1020.39 1895.43 969.04 1895.43 820.4"/><polygon points="1861.66 854.63 1861.66 932.75 1695.44 754.12 1695.44 1020.39 1647.66 1020.39 1647.66 625.1 1648.08 625.1 1861.66 854.63"/><polygon points="1066.14 706.76 1113.92 716 1113.92 1020.39 1066.14 1020.39 1066.14 706.76"/><rect x="948.62" y="625.1" width="282.82" height="47.78"/><rect x="862.31" y="625.1" width="47.78" height="395.29"/><polygon points="658.48 706.76 706.26 716 706.26 1020.39 658.48 1020.39 658.48 706.76"/><rect x="540.96" y="625.1" width="282.82" height="47.78"/><polygon points="1573.94 972.62 1558.78 940.37 1410.61 625.1 1262.04 940.37 1314.87 940.37 1410.56 737.31 1410.56 737.31 1505.99 940.37 1521.15 972.62 1464.42 972.62 1345.49 972.62 1299.67 972.62 1246.84 972.62 1224.33 1020.39 1596.39 1020.39 1573.94 972.62"/></svg></span><span class="brand__physio">PHYSIO</span>
+    </div>
+    <div class="footer__base mono">
+      <span class="footer__sign"><span class="runner" aria-hidden="true"></span>© 2026 Titan Physio</span>
+      <span class="muted">Allschwilerstrasse 14 · 4055 Basel</span>
     </div>
   </div>
 </footer>
 
 <div class="counter mono" aria-hidden="true"><span id="counter-n">01</span> / 08 <span class="counter__bar"><i id="counter-bar"></i></span></div>
 
-<script src="js/hero.js?v=36" defer></script>
-<script src="js/main.js?v=36" defer></script>
+<script src="js/hero.js?v=37" defer></script>
+<script src="js/main.js?v=37" defer></script>
 </body>
 </html>
