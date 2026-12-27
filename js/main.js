@@ -175,12 +175,30 @@
   const footer = $('.site-footer'), fLight = $('.footer__light');
   if (footer && fLight) {
     let tx = .6, ty = .55, cx = tx, cy = ty, running = false, inView = false;
+    /* TITAN PHYSIO picks up the same light: lit where the light is, almost transparent elsewhere */
+    const titanSvg = $('.titan-lit'), glow = $('#titan-glow'), physio = $('.footer__mark .brand__physio');
+    const litLetters = (lx, ly) => {           // light centre in footer pixels
+      const f = footer.getBoundingClientRect(), R = fLight.offsetWidth * .42;   // reach of the light on the letters
+      if (titanSvg && glow) {
+        const b = titanSvg.getBoundingClientRect(), vb = titanSvg.viewBox.baseVal, k = vb.width / b.width;
+        glow.setAttribute('cx', (vb.x + (lx - (b.left - f.left)) * k).toFixed(1));
+        glow.setAttribute('cy', (vb.y + (ly - (b.top - f.top)) * k).toFixed(1));
+        glow.setAttribute('r', (R * k).toFixed(1));
+      }
+      if (physio) {
+        const b = physio.getBoundingClientRect();
+        physio.style.setProperty('--gx', (lx - (b.left - f.left)).toFixed(1) + 'px');
+        physio.style.setProperty('--gy', (ly - (b.top - f.top)).toFixed(1) + 'px');
+        physio.style.setProperty('--gr', R.toFixed(1) + 'px');
+      }
+    };
     const touch = matchMedia('(hover: none)').matches;
     const step = t => {
       if (touch && !reduce) { tx = .5 + .28 * Math.sin(t / 2600); ty = .5 + .22 * Math.cos(t / 3400); }
       cx += (tx - cx) * .06; cy += (ty - cy) * .06;
       footer.style.setProperty('--fx', (cx * footer.clientWidth).toFixed(1) + 'px');
       footer.style.setProperty('--fy', (cy * footer.clientHeight).toFixed(1) + 'px');
+      litLetters(cx * footer.clientWidth, cy * footer.clientHeight);
       if (inView && !reduce) requestAnimationFrame(step); else running = false;
     };
     const start = () => { if (!running) { running = true; requestAnimationFrame(step); } };
