@@ -355,6 +355,20 @@ details p{color:var(--cream-60);padding-bottom:26px;max-width:56ch}
 .footer__base{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:clamp(24px,2.8vw,42px);padding-top:clamp(14px,1.4vw,20px);border-top:1px solid var(--cream-25);font-size:clamp(14px,1.3vw,19px);color:var(--cream-60)}
 .footer__sign{display:flex;align-items:center;gap:14px}
 
+/* ---------- legal pages (impressum.html, privacy.html) ---------- */
+.legal{padding:clamp(150px,16vw,220px) 0 clamp(90px,10vw,150px)}
+.legal .h2{margin-bottom:24px}
+.legal__intro{color:var(--cream-60);max-width:34ch}
+.legal__body{border-top:1px solid var(--cream-25)}
+.legal__block{padding:28px 0;border-bottom:1px solid var(--cream-25)}
+.legal__block h3{font-size:clamp(18px,1.5vw,21px);margin-bottom:12px}
+.legal__block p,.legal__block li{color:var(--cream-60);max-width:60ch}
+.legal__block a{color:var(--cream);border-bottom:1px solid var(--cream-25);transition:border-color .3s}
+.legal__block a:hover{border-color:var(--cream)}
+.legal__block address{font-style:normal;color:var(--cream);line-height:1.6}
+.legal__date{margin-top:28px;color:var(--cream-60);font-size:14px}
+.legal__back{margin-top:44px}
+
 /* ---------- section counter ---------- */
 .counter{transition:opacity .4s;position:fixed;right:var(--pad);bottom:28px;z-index:30;display:flex;align-items:center;gap:12px;font-size:13px;mix-blend-mode:difference}
 .counter.is-hidden{opacity:0}
