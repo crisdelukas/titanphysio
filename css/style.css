@@ -332,22 +332,25 @@ details p{color:var(--cream-60);padding-bottom:26px;max-width:56ch}
 .hp{position:absolute;left:-9999px}
 .form__status{grid-column:1/-1;color:var(--cream);min-height:1em}
 
-/* ---------- footer ---------- */
-.site-footer{position:relative;overflow:hidden;isolation:isolate;background:var(--base);color:var(--cream);padding:clamp(90px,10vw,140px) 0 60px}
+/* ---------- footer: compact — tagline + index on top, big TITAN with a small PHYSIO, signature line ---------- */
+.site-footer{position:relative;overflow:hidden;isolation:isolate;background:var(--base);color:var(--cream);padding:clamp(40px,4.2vw,64px) 0 clamp(22px,2vw,30px)}
 .site-footer>.wrap{position:relative;z-index:1}
 /* same light as the hero halo; follows the cursor with a soft lag */
 .footer__light{position:absolute;z-index:0;left:0;top:0;width:min(56vw,720px);aspect-ratio:1/1;border-radius:50%;pointer-events:none;
   background:radial-gradient(circle at 50% 50%,#ffd276 0%,#ffb449 23%,#f98d25 43%,rgba(231,90,19,.85) 62%,rgba(169,55,17,.3) 82%,rgba(169,55,17,0) 100%);
   filter:blur(clamp(15px,3vw,48px));opacity:.72;transform:translate3d(var(--fx,40vw),var(--fy,0px),0) translate(-50%,-50%);will-change:transform}
+.footer__top{display:grid;grid-template-columns:1fr auto auto;column-gap:clamp(48px,7vw,120px);align-items:start}
+.footer__tag{font-size:clamp(22px,2.3vw,34px);font-weight:400;letter-spacing:-.015em;line-height:1.15}
+.footer__sub{color:var(--cream-60);font-size:clamp(15px,1.5vw,22px);margin-top:10px}
+.footer__links{display:flex;flex-direction:column;gap:6px;font-size:clamp(16px,1.6vw,24px);font-weight:400;line-height:1.35}
 .footer__links a{transition:color .3s}
 .footer__links a:hover{color:#fff}
-.footer__grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;position:relative;z-index:1}
-.footer__brand{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px}
-.footer__brand .brand__titan svg{height:34px}
-.footer__brand .brand__physio{font-size:38px}
-.footer__brand p{width:100%;margin-top:16px}
-.footer__links{display:flex;flex-direction:column;gap:12px}
-.footer__links a:hover{color:#fff}
+.footer__mark{display:flex;align-items:flex-end;gap:clamp(14px,2vw,32px);margin-top:clamp(36px,4.6vw,72px)}
+.footer__mark .brand__titan{flex:1;min-width:0}
+.footer__mark .brand__titan svg{width:100%;height:auto;display:block}
+.footer__mark .brand__physio{font-size:clamp(13px,1.85vw,28px);font-weight:400;letter-spacing:.16em;line-height:.74;white-space:nowrap}
+.footer__base{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:clamp(24px,2.8vw,42px);padding-top:clamp(14px,1.4vw,20px);border-top:1px solid var(--cream-25);font-size:clamp(14px,1.3vw,19px);color:var(--cream-60)}
+.footer__sign{display:flex;align-items:center;gap:14px}
 
 /* ---------- section counter ---------- */
 .counter{transition:opacity .4s;position:fixed;right:var(--pad);bottom:28px;z-index:30;display:flex;align-items:center;gap:12px;font-size:13px;mix-blend-mode:difference}
@@ -384,8 +387,8 @@ details p{color:var(--cream-60);padding-bottom:26px;max-width:56ch}
   .card{min-height:0}
   .sage .card{border-right:0;border-bottom:1px solid var(--line)}
   .sage .card:last-child{border-bottom:0}
-  .footer__grid{grid-template-columns:1fr 1fr}
-  .footer__brand{grid-column:1/-1}
+  .footer__top{grid-template-columns:auto auto;justify-content:start;row-gap:32px}
+  .footer__intro{grid-column:1/-1}
 }
 @media (max-width:700px){
   .svc__head{grid-template-columns:44px 1fr 22px}
@@ -400,6 +403,7 @@ details p{color:var(--cream-60);padding-bottom:26px;max-width:56ch}
   .px__wide img{height:auto}
   .map{aspect-ratio:4/5}
   .counter{display:none}
+  .footer__base{flex-direction:column;align-items:flex-start;gap:8px}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
