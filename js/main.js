@@ -179,7 +179,7 @@
     const titanSvg = $('.titan-lit'), glow = $('#titan-glow'), physio = $('.footer__mark .brand__physio');
     const litLetters = (lx, ly) => {           // light centre in footer pixels
       const f = footer.getBoundingClientRect(), R = fLight.offsetWidth * .42;   // reach of the light on the letters
-      if (window.titanSkin) window.titanSkin.render(lx, ly, fLight.offsetWidth * .5); // skin relief under the same light (js/skin.js)
+      if (window.titanSkin) window.titanSkin.render(lx, ly, fLight.offsetWidth); // skin relief under the same light (js/skin.js)
       if (titanSvg && glow) {
         const b = titanSvg.getBoundingClientRect(), vb = titanSvg.viewBox.baseVal, k = vb.width / b.width;
         glow.setAttribute('cx', (vb.x + (lx - (b.left - f.left)) * k).toFixed(1));
