@@ -1,51 +1,65 @@
 /* Titan Physio — footer skin (WebGL)
-   A terracotta skin surface under the footer light: the normal map (assets/img/footer-skin-normal.webp)
-   is lit by the same light that follows the cursor, so muscle relief and micro-pores appear only
-   where the light is, and the surface is flat terracotta everywhere else.
-   The canvas is composited with mix-blend-mode: overlay over the existing CSS light (style.css),
-   so the light keeps its look; this only adds relief and a soft satin sheen.
-   main.js calls window.titanSkin.render(x, y, radius) with the light centre in footer pixels. */
+   Draws the whole footer background: the terracotta base, the same warm light as the CSS version
+   (style.css .footer__light), and a skin surface lit by it. The normal map
+   (assets/img/footer-skin-normal.webp) gives muscle relief and micro-pores; they only appear where
+   the light is, and the surface is plain terracotta everywhere else.
+   Once the first frame is drawn the canvas fades in over the CSS light, which then hides.
+   Without WebGL, or with reduced motion, nothing loads and the CSS light stays as it was.
+   main.js calls window.titanSkin.render(x, y, lightWidth) with the light centre in footer pixels. */
 (() => {
   const footer = document.querySelector('.site-footer');
   const canvas = footer && footer.querySelector('.footer__skin');
   if (!canvas || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const SKIN = {
-    relief: 1.0,      // strength of the muscle relief (normal map intensity)
-    pores: .38,       // how much of the fine micro-pore detail shows (0 = smooth, 1 = full texture)
-    contrast: 1.15,   // how strongly the relief shades the light
-    sheen: .26,       // satin highlight
-    gloss: 26,        // highlight tightness (lower = softer, more satin)
-    height: .55,      // light height above the surface, as a fraction of its radius
-    reach: .62,       // how far the relief is visible, as a fraction of the light's radius
-    tint: [1.0, .78, .56] // warm reflections (multiplied into the shading)
+    relief: .9,       // strength of the muscle relief and pores (normal map intensity)
+    contrast: 1.1,    // how strongly the relief shades the light
+    sheen: .24,       // satin highlight on the ridges
+    gloss: 24,        // highlight tightness (lower = softer, more satin)
+    height: .5,       // light height above the surface, as a fraction of the relief radius
+    reach: .31,       // radius of the relief, as a fraction of the light's width
+    tint: [1.0, .8, .6] // warm reflections
   };
 
-  const gl = canvas.getContext('webgl', { alpha: false, antialias: false, premultipliedAlpha: false });
+  const gl = canvas.getContext('webgl', { alpha: false, antialias: false });
   if (!gl) return;
 
   const vs = `attribute vec2 p; varying vec2 vUv;
     void main(){ vUv = vec2(p.x * .5 + .5, .5 - p.y * .5); gl_Position = vec4(p, 0., 1.); }`;
   const fs = `precision mediump float;
     varying vec2 vUv;
-    uniform sampler2D uN; uniform vec2 uRes; uniform vec2 uLight; uniform float uR;
-    uniform vec4 uCover; uniform vec2 uTexel; uniform float uPores, uRelief, uContrast, uSheen, uGloss, uH; uniform vec3 uTint;
+    uniform sampler2D uN; uniform vec2 uRes, uLight; uniform float uLw, uBlur, uR;
+    uniform vec4 uCover; uniform float uRelief, uContrast, uSheen, uGloss, uH; uniform vec3 uTint;
+    const vec3 BASE = vec3(104., 31., 12.) / 255.;
+    // the CSS light: radial gradient (circle, farthest-corner) clipped to a circle, blurred, opacity .72
+    vec4 halo(float d){
+      float f = d / (uLw * .7071);
+      vec4 c0 = vec4(255.,210.,118.,255.)/255., c1 = vec4(255.,180.,73.,255.)/255., c2 = vec4(249.,141.,37.,255.)/255.,
+           c3 = vec4(231.,90.,19.,.85*255.)/255., c4 = vec4(169.,55.,17.,.3*255.)/255., c5 = vec4(169.,55.,17.,0.)/255.;
+      vec4 c = mix(c0, c1, smoothstep(0., .23, f));
+      c = mix(c, c2, smoothstep(.23, .43, f));
+      c = mix(c, c3, smoothstep(.43, .62, f));
+      c = mix(c, c4, smoothstep(.62, .82, f));
+      c = mix(c, c5, smoothstep(.82, 1., f));
+      c.a *= 1. - smoothstep(uLw * .5 - 2.2 * uBlur, uLw * .5 + 2.4 * uBlur, d);
+      c.a *= .72;
+      return c;
+    }
+    vec3 overlay(vec3 a, vec3 b){ return mix(2. * a * b, 1. - 2. * (1. - a) * (1. - b), step(.5, a)); }
     void main(){
-      vec2 p = vUv * uRes;                                   // pixel position, y down
-      vec2 t = vUv * uCover.xy + uCover.zw, o = uTexel * 3.;
-      vec3 fine = texture2D(uN, t).rgb;                       // full detail: micro-pores
-      vec3 soft = (fine + texture2D(uN, t + vec2(o.x, 0.)).rgb + texture2D(uN, t - vec2(o.x, 0.)).rgb
-                  + texture2D(uN, t + vec2(0., o.y)).rgb + texture2D(uN, t - vec2(0., o.y)).rgb) / 5.; // smoothed: muscle shape
-      vec3 n = mix(soft, fine, uPores) * 2. - 1.;
-      n = normalize(vec3(n.xy * uRelief, n.z));               // normal map: OpenGL convention (y up)
+      vec2 p = vUv * uRes;                                    // pixel position, y down
       vec2 d = uLight - p;
+      vec4 h = halo(length(d));
+      vec3 col = mix(BASE, h.rgb, h.a);
+      vec3 n = texture2D(uN, vUv * uCover.xy + uCover.zw).rgb * 2. - 1.;
+      n = normalize(vec3(n.xy * uRelief, n.z));               // normal map: OpenGL convention (y up)
       vec3 L = normalize(vec3(d.x, -d.y, uH * uR));
-      float fall = exp(-dot(d, d) / (uR * uR));               // soft falloff: nothing outside the light
+      float fall = exp(-dot(d, d) / (uR * uR));               // relief fades out with the light
       float relief = dot(n, L) - L.z;                         // shading relative to a flat surface
       vec3 Hv = normalize(L + vec3(0., 0., 1.));
-      float spec = pow(max(dot(n, Hv), 0.), uGloss) - .6 * pow(Hv.z, uGloss); // sheen on the ridges
+      float spec = pow(max(dot(n, Hv), 0.), uGloss) - .6 * pow(Hv.z, uGloss);
       float s = (relief * uContrast + spec * uSheen) * fall;
-      gl_FragColor = vec4(vec3(.5) + .5 * s * uTint, 1.);     // .5 = neutral for the overlay blend
+      gl_FragColor = vec4(overlay(col, vec3(.5) + .5 * s * uTint), 1.);
     }`;
   const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
   const prog = gl.createProgram();
@@ -58,10 +72,9 @@
   const loc = gl.getAttribLocation(prog, 'p');
   gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   const U = n => gl.getUniformLocation(prog, n);
-  const u = { N: U('uN'), texel: U('uTexel'), pores: U('uPores'), res: U('uRes'), light: U('uLight'), R: U('uR'), cover: U('uCover'),
-    relief: U('uRelief'), contrast: U('uContrast'), sheen: U('uSheen'), gloss: U('uGloss'), H: U('uH'), tint: U('uTint') };
+  const u = {}; ['uN','uRes','uLight','uLw','uBlur','uR','uCover','uRelief','uContrast','uSheen','uGloss','uH','uTint'].forEach(k => u[k] = U(k));
 
-  let tex = null, texAspect = 3, last = null, W = 0, H = 0, dpr = 1;
+  let tex = null, texAspect = 3, last = null, W = 0, H = 0, dpr = 1, shown = false;
   const resize = () => {
     dpr = Math.min(devicePixelRatio || 1, 1.5);
     W = footer.clientWidth; H = footer.clientHeight;
@@ -73,14 +86,18 @@
     if (footer.clientWidth !== W || footer.clientHeight !== H) resize();
     const a = W / H;                                          // cover the footer with the texture
     const cover = a < texAspect ? [a / texAspect, 1, (1 - a / texAspect) / 2, 0] : [1, texAspect / a, 0, (1 - texAspect / a) / 2];
-    gl.uniform2f(u.res, W * dpr, H * dpr);
-    gl.uniform2f(u.light, last[0] * dpr, last[1] * dpr);
-    gl.uniform1f(u.R, last[2] * SKIN.reach * dpr);
-    gl.uniform4f(u.cover, ...cover);
-    gl.uniform1f(u.pores, SKIN.pores); gl.uniform1f(u.relief, SKIN.relief); gl.uniform1f(u.contrast, SKIN.contrast);
-    gl.uniform1f(u.sheen, SKIN.sheen); gl.uniform1f(u.gloss, SKIN.gloss); gl.uniform1f(u.H, SKIN.height);
-    gl.uniform3f(u.tint, ...SKIN.tint);
+    const [x, y, lw] = last;
+    gl.uniform2f(u.uRes, W * dpr, H * dpr);
+    gl.uniform2f(u.uLight, x * dpr, y * dpr);
+    gl.uniform1f(u.uLw, lw * dpr);
+    gl.uniform1f(u.uBlur, Math.min(48, Math.max(15, innerWidth * .03)) * dpr);  // same blur as the CSS light
+    gl.uniform1f(u.uR, lw * SKIN.reach * dpr);
+    gl.uniform4f(u.uCover, ...cover);
+    gl.uniform1f(u.uRelief, SKIN.relief); gl.uniform1f(u.uContrast, SKIN.contrast);
+    gl.uniform1f(u.uSheen, SKIN.sheen); gl.uniform1f(u.uGloss, SKIN.gloss); gl.uniform1f(u.uH, SKIN.height);
+    gl.uniform3f(u.uTint, ...SKIN.tint);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    if (!shown) { shown = true; requestAnimationFrame(() => footer.classList.add('has-skin')); } // fade in only after a real frame
   };
 
   // load the normal map only when the footer comes near the screen
@@ -94,11 +111,9 @@
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      gl.uniform1i(u.N, 0);
+      gl.uniform1i(u.uN, 0);
       texAspect = img.width / img.height;
-      gl.uniform2f(u.texel, 1 / img.width, 1 / img.height);
       resize(); draw();
-      canvas.classList.add('is-ready');
     };
     img.src = canvas.dataset.normal;
   };
@@ -106,5 +121,5 @@
   io.observe(footer);
   addEventListener('resize', () => { resize(); draw(); });
 
-  window.titanSkin = { render(x, y, r) { last = [x, y, r]; draw(); } };
+  window.titanSkin = { render(x, y, lightWidth) { last = [x, y, lightWidth]; draw(); } };
 })();
