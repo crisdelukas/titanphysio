@@ -348,8 +348,6 @@ details p{color:var(--cream-60);padding-bottom:26px;max-width:56ch}
   filter:blur(clamp(15px,3vw,48px));opacity:.72;transform:translate3d(var(--fx,40vw),var(--fy,0px),0) translate(-50%,-50%);will-change:transform}
 .footer__skin{position:absolute;inset:0;z-index:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .9s var(--ease)}
 .has-skin .footer__skin{opacity:1}
-.footer__light{transition:opacity .9s var(--ease)}
-.has-skin .footer__light{opacity:0}
 /* soft top edge: the light never ends in a straight line where the footer begins */
 .site-footer::after{content:"";position:absolute;left:0;right:0;top:0;height:clamp(90px,11vw,170px);z-index:0;pointer-events:none;
   background:linear-gradient(to bottom,var(--base),rgba(104,31,12,0))}
